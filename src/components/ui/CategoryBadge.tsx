@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { Category, categoryColors } from '@/lib/config';
-import { getCategoryDisplayName, cn } from '@/lib/utils';
+import { Category, categoryDisplayNames, siteConfig } from '@/lib/config';
 
 interface CategoryBadgeProps {
   category: Category;
@@ -13,22 +12,34 @@ export default function CategoryBadge({
   linked = true,
   size = 'sm' 
 }: CategoryBadgeProps) {
-  const displayName = getCategoryDisplayName(category);
-  const colorClass = categoryColors[category];
+  const displayName = categoryDisplayNames[category] || category;
+  const categoryMeta = siteConfig.categoryMeta[category];
+  const color = categoryMeta?.color || '#C72C35';
   
-  const baseClasses = cn(
-    'inline-block font-semibold uppercase tracking-wider rounded',
-    colorClass,
-    size === 'sm' ? 'text-xs px-2 py-1' : 'text-sm px-3 py-1.5'
-  );
+  const sizeClasses = size === 'sm' 
+    ? 'text-[11px] px-2 py-0.5' 
+    : 'text-xs px-3 py-1';
+  
+  const baseClasses = `inline-block font-bold uppercase tracking-wider ${sizeClasses}`;
+  const style = { color };
 
   if (linked) {
+    // Get the correct href for the category
+    const href = category === 'views' ? '/views' : `/${category}`;
     return (
-      <Link href={`/${category}`} className={cn(baseClasses, 'hover:opacity-80 transition-opacity')}>
+      <Link 
+        href={href} 
+        className={`${baseClasses} hover:opacity-70 transition-opacity`}
+        style={style}
+      >
         {displayName}
       </Link>
     );
   }
 
-  return <span className={baseClasses}>{displayName}</span>;
+  return (
+    <span className={baseClasses} style={style}>
+      {displayName}
+    </span>
+  );
 }

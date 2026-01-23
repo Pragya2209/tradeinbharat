@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Libre_Baskerville, Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import ClientLayout from "@/components/layout/ClientLayout";
 import { siteConfig } from "@/lib/config";
 
 const libreBaskerville = Libre_Baskerville({
@@ -82,9 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${libreBaskerville.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col antialiased bg-white text-[#222]">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

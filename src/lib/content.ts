@@ -1,24 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { Category, categories } from './config';
+import { Category, categories, categoryDisplayNames } from './config';
 import { calculateReadingTime } from './utils';
+import type { Article } from './types';
+
+// Re-export Article type for backward compatibility
+export type { Article };
 
 const contentDirectory = path.join(process.cwd(), 'content');
 
-export interface Article {
-  slug: string;
-  category: Category;
-  title: string;
-  description: string;
-  author: string;
-  publishedAt: string;
-  updatedAt: string;
-  tags: string[];
-  readingTime: string;
-  youtubeId?: string;
-  content: string;
-  featured?: boolean;
+/**
+ * Get the display name for a category
+ */
+export function getCategoryDisplayName(category: Category): string {
+  return categoryDisplayNames[category] || category;
 }
 
 /**
@@ -69,6 +65,8 @@ export function getArticle(category: Category, slug: string): Article | null {
     youtubeId: data.youtubeId || undefined,
     content,
     featured: data.featured || false,
+    featuredImage: data.featuredImage || undefined,
+    featuredImageAlt: data.featuredImageAlt || data.title || undefined,
   };
 }
 

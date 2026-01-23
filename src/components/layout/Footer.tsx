@@ -5,29 +5,29 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#111] text-[#999]">
+    <footer className="bg-[#1a1a1a] text-[#d0d0d0]">
       {/* Main Footer */}
       <div className="border-b border-[#333]">
-        <div className="container py-12">
-          <div className="grid md:grid-cols-4 gap-8">
+        <div className="container py-12 md:py-14">
+          <div className="grid md:grid-cols-4 gap-10 md:gap-12">
             {/* Brand Column */}
             <div className="md:col-span-1">
               <Link href="/" className="block">
-                <span className="font-serif text-xl font-bold tracking-tight text-white">
-                  Trade <span className="text-[#C72C35] font-normal italic">in</span> Bharat
+                <span className="masthead-title-compact text-[22px] text-white tracking-[-0.02em]">
+                  TRADE IN BHARAT
                 </span>
               </Link>
-              <p className="mt-4 text-sm leading-relaxed">
-                India-first business, trade & policy knowledge media platform. 
+              <p className="mt-5 text-[14px] leading-[1.7] text-[#b0b0b0]">
+                India-first business, trade & policy knowledge platform. 
                 The educational arm of Tradoi.
               </p>
-              <p className="mt-4 text-sm">
+              <p className="mt-5 text-[14px] text-[#b0b0b0]">
                 Part of{' '}
                 <a 
                   href={siteConfig.tradoi.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0080C3] hover:underline font-medium"
+                  className="text-[#6bb3f0] hover:text-white font-medium transition-colors duration-150"
                 >
                   Tradoi Network
                 </a>
@@ -36,15 +36,15 @@ export default function Footer() {
 
             {/* Categories Column */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
                 Categories
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {siteConfig.mainNav.map((item) => (
                   <li key={item.href}>
                     <Link 
                       href={item.href}
-                      className="text-sm hover:text-white transition-colors"
+                      className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150"
                     >
                       {item.title}
                     </Link>
@@ -55,27 +55,27 @@ export default function Footer() {
 
             {/* Company Column */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
                 Company
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 <li>
-                  <Link href="/about" className="text-sm hover:text-white transition-colors">
+                  <Link href="/about" className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-sm hover:text-white transition-colors">
+                  <Link href="/contact" className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="text-sm hover:text-white transition-colors">
+                  <Link href="/privacy" className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="text-sm hover:text-white transition-colors">
+                  <Link href="/terms" className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150">
                     Terms of Service
                   </Link>
                 </li>
@@ -84,9 +84,12 @@ export default function Footer() {
                     href={siteConfig.tradoi.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm hover:text-white transition-colors"
+                    className="text-[14px] text-[#c0c0c0] hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5"
                   >
-                    Tradoi Marketplace →
+                    Tradoi Marketplace
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
                   </a>
                 </li>
               </ul>
@@ -94,15 +97,15 @@ export default function Footer() {
 
             {/* Connect & Newsletter Column */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
                 Connect
               </h3>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <a 
                   href={siteConfig.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 flex items-center justify-center text-[#999] hover:text-white hover:bg-[#222] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#ff0000] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
                   aria-label="YouTube"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -113,7 +116,7 @@ export default function Footer() {
                   href={siteConfig.social.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 flex items-center justify-center text-[#999] hover:text-white hover:bg-[#222] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-white bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
                   aria-label="Twitter"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -124,7 +127,7 @@ export default function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 flex items-center justify-center text-[#999] hover:text-white hover:bg-[#222] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#0077b5] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
                   aria-label="LinkedIn"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -135,7 +138,7 @@ export default function Footer() {
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 flex items-center justify-center text-[#999] hover:text-white hover:bg-[#222] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#e4405f] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
                   aria-label="Instagram"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -146,7 +149,7 @@ export default function Footer() {
                   href={siteConfig.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 flex items-center justify-center text-[#999] hover:text-white hover:bg-[#222] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#1877f2] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
                   aria-label="Facebook"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -155,23 +158,25 @@ export default function Footer() {
                 </a>
               </div>
 
-              {/* Newsletter */}
-              <div className="mt-8 pt-6 border-t border-[#333]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
+              {/* Newsletter - Improved UX */}
+              <div className="mt-8 pt-6 border-t border-[#444]">
+                <h4 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-4">
                   Newsletter
                 </h4>
-                <p className="text-xs text-[#777] mb-3">
+                <p className="text-[14px] text-[#b0b0b0] mb-4 leading-[1.6]">
                   Get the latest business & trade insights delivered to your inbox.
                 </p>
-                <form className="flex">
+                {/* Custom Newsletter Form for better UX */}
+                <form className="space-y-3">
                   <input
                     type="email"
                     placeholder="Your email address"
-                    className="flex-1 min-w-0 px-3 py-2.5 text-sm bg-[#1a1a1a] border border-[#333] text-white placeholder-[#666] focus:outline-none focus:border-[#0080C3] transition-colors"
+                    className="w-full px-4 py-3 bg-[#252525] border border-[#444] text-white text-[14px] placeholder-[#888] focus:outline-none focus:border-[#666] transition-colors duration-150"
+                    required
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2.5 bg-[#0080C3] text-white text-sm font-semibold hover:bg-[#006da8] transition-colors"
+                    className="w-full px-4 py-3 bg-white text-[#1a1a1a] text-[13px] font-bold tracking-[0.05em] hover:bg-[#f0f0f0] transition-colors duration-150 uppercase"
                   >
                     Subscribe
                   </button>
@@ -182,24 +187,26 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="container py-5">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-[#666]">
-          <p>
-            © {currentYear} Trade in Bharat. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy
-            </Link>
-            <span className="text-[#444]">|</span>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms
-            </Link>
-            <span className="text-[#444]">|</span>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
-            </Link>
+      {/* Bottom Bar - Better contrast and sizing */}
+      <div className="bg-[#111]">
+        <div className="container py-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[14px] text-[#999]">
+            <p className="font-medium">
+              © {currentYear} Trade in Bharat. All rights reserved.
+            </p>
+            <div className="flex items-center gap-5">
+              <Link href="/privacy" className="hover:text-white transition-colors duration-150">
+                Privacy
+              </Link>
+              <span className="text-[#444]">·</span>
+              <Link href="/terms" className="hover:text-white transition-colors duration-150">
+                Terms
+              </Link>
+              <span className="text-[#444]">·</span>
+              <Link href="/contact" className="hover:text-white transition-colors duration-150">
+                Contact
+              </Link>
+            </div>
           </div>
         </div>
       </div>

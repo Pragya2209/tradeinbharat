@@ -4,22 +4,22 @@ import { siteConfig } from '@/lib/config';
 import ArticleCard from '@/components/articles/ArticleCard';
 
 export const metadata: Metadata = {
-  title: siteConfig.categoryMeta.perspectives.title,
-  description: siteConfig.categoryMeta.perspectives.description,
+  title: siteConfig.categoryMeta.views.title,
+  description: siteConfig.categoryMeta.views.description,
 };
 
-export default function PerspectivesPage() {
-  const articles = getArticlesByCategory('perspectives');
+export default function ViewsPage() {
+  const articles = getArticlesByCategory('views');
 
   return (
     <div className="min-h-screen bg-white">
-      <header className="py-8 md:py-12 border-b border-[#ddd]">
+      <header className="py-8 md:py-12 border-b-[3px] border-[#111]">
         <div className="container">
-          <h1 className="font-serif text-3xl md:text-4xl font-normal text-[#111]">
-            {siteConfig.categoryMeta.perspectives.title}
+          <h1 className="font-serif text-3xl md:text-4xl font-bold text-[#111]">
+            {siteConfig.categoryMeta.views.title}
           </h1>
           <p className="mt-3 text-lg text-[#666] max-w-2xl">
-            {siteConfig.categoryMeta.perspectives.description}
+            {siteConfig.categoryMeta.views.description}
           </p>
           <div className="mt-4 p-4 bg-[#fff8e6] border-l-4 border-[#f59e0b] text-sm text-[#92400e] max-w-2xl">
             <strong>Note:</strong> Articles in this section represent personal viewpoints of expert contributors and do not necessarily reflect the views of Trade in Bharat or Tradoi.

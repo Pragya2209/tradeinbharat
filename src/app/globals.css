@@ -2,34 +2,42 @@
 
 /* ============================================
    TRADE IN BHARAT - DESIGN SYSTEM
-   Inspired by WSJ, adapted for Indian B2B audience
+   WSJ Authority + Modern Polish
    ============================================ */
 
-/* Color System */
+/* Color System - Refined & Professional */
 :root {
-  /* Primary Colors */
-  --color-black: #111111;
-  --color-text: #222222;
-  --color-text-secondary: #444444;
+  /* Core Colors - Softer, more refined */
+  --color-black: #1a1a1a;
+  --color-text: #2d2d2d;
+  --color-text-secondary: #555555;
+  --color-text-muted: #888888;
   --color-gray: #666666;
-  --color-light-gray: #888888;
   
   /* UI Colors */
-  --color-border: #e0e0e0;
-  --color-border-light: #eeeeee;
+  --color-border: #e8e8e8;
+  --color-border-strong: #d0d0d0;
   --color-border-dark: #333333;
   --color-background: #ffffff;
-  --color-background-alt: #f8f8f8;
+  --color-background-alt: #fafafa;
   
   /* Brand Colors */
-  --color-link: #0080C3;
-  --color-link-hover: #005A8C;
-  --color-accent: #C72C35;
+  --color-link: #0066cc;
+  --color-link-hover: #0055aa;
+  --color-accent: #c41e3a;
   --color-accent-light: #FDF6E3;
   
+  /* Category Colors - Softer */
+  --color-learn: #0066cc;
+  --color-opportunities: #0d7a3e;
+  --color-policies: #c65d00;
+  --color-insights: #5a4a9e;
+  --color-views: #c41e3a;
+  --color-videos: #1a1a1a;
+  
   /* Typography */
-  --font-serif: var(--font-serif), 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-libre-baskerville), 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ============================================
@@ -51,28 +59,15 @@ body {
 }
 
 /* ============================================
-   TYPOGRAPHY - BOLDER WEIGHTS
+   TYPOGRAPHY SYSTEM - Refined
    ============================================ */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
-  font-weight: 700; /* Bold by default like WSJ */
+  font-weight: 700;
   line-height: 1.15;
   color: var(--color-black);
   letter-spacing: -0.02em;
-}
-
-h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  font-size: clamp(1.5rem, 4vw, 2rem);
-}
-
-h3 {
-  font-size: clamp(1.125rem, 3vw, 1.375rem);
 }
 
 /* Links */
@@ -80,6 +75,44 @@ a {
   color: inherit;
   text-decoration: none;
   transition: color 0.15s ease;
+}
+
+/* ============================================
+   MASTHEAD TYPOGRAPHY - WSJ-Inspired Authority
+   ============================================ */
+
+.masthead-title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.masthead-title-compact {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* ============================================
+   NAVIGATION STYLES - WSJ-Style
+   ============================================ */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link:hover .hover-underline {
+  transform: scaleX(1);
+}
+
+.hover-underline {
+  transform: scaleX(0);
 }
 
 /* ============================================
@@ -106,15 +139,93 @@ a {
 }
 
 /* ============================================
-   ARTICLE CONTENT - BOLDER HEADINGS
+   HEADLINE SYSTEM - WSJ-Level Dramatic Hierarchy
+   ============================================ */
+
+.headline-hero {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .headline-hero {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+}
+
+.headline-large {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .headline-large {
+    font-size: 26px;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+}
+
+.headline-medium {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .headline-medium {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+}
+
+.headline-small {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .headline-small {
+    font-size: 16px;
+  }
+}
+
+.headline-compact {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: #111;
+}
+
+/* ============================================
+   ARTICLE CONTENT - Refined
    ============================================ */
 
 .article-content {
   font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.85;
+  font-size: 18px;
+  line-height: 1.75;
   color: var(--color-text);
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -123,26 +234,26 @@ a {
 }
 
 .article-content h2 {
-  font-size: 1.625rem;
+  font-size: 26px;
   font-weight: 700;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--color-black);
   letter-spacing: -0.02em;
 }
 
 .article-content h3 {
-  font-size: 1.375rem;
+  font-size: 22px;
   font-weight: 700;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
 .article-content h4 {
-  font-size: 1.125rem;
+  font-size: 18px;
   font-weight: 700;
-  margin-top: 2rem;
+  margin-top: 1.75rem;
   margin-bottom: 0.5rem;
 }
 
@@ -157,7 +268,7 @@ a {
 }
 
 .article-content li {
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.5rem;
   padding-left: 0.25rem;
 }
 
@@ -166,12 +277,12 @@ a {
 }
 
 .article-content blockquote {
-  border-left: 4px solid var(--color-accent);
+  border-left: 3px solid var(--color-accent);
   padding: 1rem 0 1rem 1.5rem;
   margin: 2rem 0;
   font-style: italic;
   color: var(--color-text-secondary);
-  background: linear-gradient(to right, var(--color-background-alt), transparent);
+  background: var(--color-background-alt);
 }
 
 .article-content blockquote p {
@@ -200,19 +311,19 @@ a {
   border-collapse: collapse;
   margin: 2rem 0;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 15px;
 }
 
 .article-content th,
 .article-content td {
   border: 1px solid var(--color-border);
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   text-align: left;
 }
 
 .article-content th {
   background-color: var(--color-background-alt);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-black);
 }
 
@@ -222,14 +333,14 @@ a {
 
 .article-content hr {
   border: none;
-  border-top: 2px solid var(--color-border);
-  margin: 3rem 0;
+  border-top: 2px solid var(--color-black);
+  margin: 2.5rem 0;
 }
 
 .article-content code {
   background-color: var(--color-background-alt);
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 0.875em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: var(--color-accent);
@@ -238,7 +349,7 @@ a {
 .article-content pre {
   background-color: var(--color-black);
   color: #f8f8f2;
-  padding: 1.5rem;
+  padding: 1.25rem;
   border-radius: 4px;
   overflow-x: auto;
   margin: 2rem 0;
@@ -248,96 +359,241 @@ a {
   background: none;
   padding: 0;
   color: inherit;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 /* ============================================
    COMPONENT STYLES
    ============================================ */
 
-/* Category Labels */
+/* Category Labels - Bold & Confident */
 .category-label {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
+  letter-spacing: 0.05em;
 }
+
+/* Category-specific label colors */
+.category-label-learn { color: var(--color-learn); }
+.category-label-opportunities { color: var(--color-opportunities); }
+.category-label-policies { color: var(--color-policies); }
+.category-label-insights { color: var(--color-insights); }
+.category-label-views { color: var(--color-views); }
+.category-label-videos { color: var(--color-videos); }
 
 /* Meta Text */
 .meta-text {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: var(--color-gray);
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
-/* Section Dividers - MORE PROMINENT */
+/* Section Dividers - Cleaner */
 .section-divider {
   border: none;
-  border-top: 2px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+}
+
+.section-divider-medium {
+  border: none;
+  border-top: 2px solid var(--color-border-strong);
 }
 
 .section-divider-thick {
   border: none;
-  border-top: 3px solid var(--color-black);
+  border-top: 2px solid var(--color-black);
 }
 
 /* ============================================
-   HEADLINE STYLES - BOLDER
+   SECTION HEADERS - WSJ Style Bold Authority
    ============================================ */
 
-.headline-hero {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 0.625rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 4px solid #111;
+}
+
+.section-header-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #111;
+}
+
+.section-header-link {
+  font-family: var(--font-sans);
+  font-size: 11px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--color-black);
+  color: var(--color-link);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: color 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.headline-large {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--color-black);
+.section-header-link:hover {
+  color: var(--color-link-hover);
 }
 
-.headline-medium {
-  font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--color-black);
+/* ============================================
+   IMAGE FALLBACK SYSTEM - Professional & Muted
+   WSJ-inspired subtle, sophisticated placeholders
+   ============================================ */
+
+.image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.headline-small {
+/* Subtle noise texture overlay for sophistication */
+.image-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Subtle radial gradient overlay for depth */
+.image-fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.15) 100%);
+}
+
+/* Category-specific backgrounds - MUTED, professional colors */
+.image-fallback-learn {
+  background: linear-gradient(145deg, #1a2a3a 0%, #0d1a26 100%);
+}
+
+.image-fallback-opportunities {
+  background: linear-gradient(145deg, #1a2e1f 0%, #0d1a12 100%);
+}
+
+.image-fallback-policies {
+  background: linear-gradient(145deg, #2a1f15 0%, #1a1410 100%);
+}
+
+.image-fallback-insights {
+  background: linear-gradient(145deg, #1f1a2a 0%, #14101a 100%);
+}
+
+.image-fallback-views {
+  background: linear-gradient(145deg, #2a1a1f 0%, #1a1012 100%);
+}
+
+.image-fallback-videos {
+  background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+/* Default fallback */
+.image-fallback-default {
+  background: linear-gradient(145deg, #1f1f1f 0%, #0f0f0f 100%);
+}
+
+/* Category icon in fallback - very subtle */
+.image-fallback-icon {
+  position: relative;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+/* Legacy placeholder support - updated to match new style */
+.featured-image-placeholder {
+  background: linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-image-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Hide text in placeholders */
+.featured-image-placeholder-text {
+  display: none;
+}
+
+/* ============================================
+   CARD STYLES - With Breathing Room
+   ============================================ */
+
+.article-card {
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-2px);
+}
+
+.article-card-image {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-background-alt);
+}
+
+.article-card-image img {
+  transition: transform 0.3s ease;
+}
+
+.article-card:hover .article-card-image img {
+  transform: scale(1.02);
+}
+
+.article-card-content {
+  padding-top: 0.75rem;
+}
+
+.article-card-title {
   font-family: var(--font-serif);
-  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--color-black);
+  transition: color 0.15s ease;
 }
 
-/* ============================================
-   SUMMARY TEXT
-   ============================================ */
-
-.summary-text {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+.article-card:hover .article-card-title {
+  color: var(--color-link);
 }
 
-.summary-text-large {
+.article-card-description {
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--color-text-secondary);
+  margin-top: 0.5rem;
+}
+
+.article-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 
 /* ============================================
@@ -349,7 +605,6 @@ a {
   outline-offset: 2px;
 }
 
-/* Skip to content link */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -365,20 +620,30 @@ a {
   top: 0;
 }
 
-/* Selection */
 ::selection {
   background-color: var(--color-link);
   color: white;
 }
 
 /* ============================================
-   ANIMATIONS
+   ANIMATIONS - Subtle & Smooth
    ============================================ */
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -387,14 +652,98 @@ a {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideInFromTop 0.25s ease-out forwards;
 }
 
 /* Stagger animation delays */
-.animate-delay-1 { animation-delay: 0.1s; }
-.animate-delay-2 { animation-delay: 0.2s; }
-.animate-delay-3 { animation-delay: 0.3s; }
-.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-1 { animation-delay: 0.05s; }
+.animate-delay-2 { animation-delay: 0.1s; }
+.animate-delay-3 { animation-delay: 0.15s; }
+.animate-delay-4 { animation-delay: 0.2s; }
+
+/* ============================================
+   FEATURED SLIDESHOW - Dynamic Carousel
+   ============================================ */
+
+.featured-slideshow {
+  position: relative;
+}
+
+/* Slides container */
+.slideshow-slides-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base slide - hidden by default */
+.slideshow-slide {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Active slide - visible and takes up space */
+.slideshow-slide-active {
+  display: block;
+  opacity: 1;
+}
+
+/* Inactive slide - completely hidden */
+.slideshow-slide-inactive {
+  display: none;
+  opacity: 0;
+}
+
+/* Dot indicators */
+.slideshow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #d0d0d0;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.slideshow-dot:hover {
+  background-color: #888;
+  transform: scale(1.15);
+}
+
+.slideshow-dot-active {
+  background-color: #111;
+  width: 28px;
+  border-radius: 5px;
+}
+
+/* Progress bar */
+.slideshow-progress {
+  height: 2px;
+  background-color: #e8e8e8;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.slideshow-progress-bar {
+  height: 100%;
+  background-color: var(--color-accent);
+  width: 0;
+  animation: slideProgress linear forwards;
+}
+
+@keyframes slideProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
 
 /* ============================================
    UTILITY CLASSES
@@ -422,14 +771,604 @@ a {
   overflow: hidden;
 }
 
-/* Hover lift effect */
+/* Hover effects */
 .hover-lift {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hover-lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hover-zoom {
+  overflow: hidden;
+}
+
+.hover-zoom img {
+  transition: transform 0.3s ease;
+}
+
+.hover-zoom:hover img {
+  transform: scale(1.02);
+}
+
+/* ============================================
+   MODAL / OVERLAY STYLES
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 4px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================
+   READING PROGRESS BAR
+   ============================================ */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: transparent;
+  z-index: 9999;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  background-color: var(--color-accent);
+  transition: width 0.1s ease-out;
+}
+
+/* ============================================
+   CALLOUT COMPONENTS - Global Design System
+   Interactive, Modern, Colorful Elements
+   ============================================ */
+
+/* Callout Colors */
+:root {
+  /* Callout-specific colors */
+  --callout-tip-bg: #ecfdf5;
+  --callout-tip-border: #10b981;
+  --callout-tip-icon: #059669;
+  --callout-tip-title: #047857;
+  
+  --callout-warning-bg: #fffbeb;
+  --callout-warning-border: #f59e0b;
+  --callout-warning-icon: #d97706;
+  --callout-warning-title: #b45309;
+  
+  --callout-note-bg: #eff6ff;
+  --callout-note-border: #3b82f6;
+  --callout-note-icon: #2563eb;
+  --callout-note-title: #1d4ed8;
+  
+  --callout-golden-bg: #fef9e7;
+  --callout-golden-border: #d4a017;
+  --callout-golden-icon: #b8860b;
+  --callout-golden-title: #996f00;
+  
+  --callout-takeaway-bg: #f5f3ff;
+  --callout-takeaway-border: #8b5cf6;
+  --callout-takeaway-icon: #7c3aed;
+  --callout-takeaway-title: #6d28d9;
+  
+  --callout-example-bg: #f8fafc;
+  --callout-example-border: #64748b;
+  --callout-example-icon: #475569;
+  --callout-example-title: #334155;
+  
+  --callout-success-bg: #f0fdf4;
+  --callout-success-border: #22c55e;
+  --callout-success-icon: #16a34a;
+  --callout-success-title: #15803d;
+}
+
+/* Base Callout Styles */
+.callout {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  border-radius: 8px;
+  border-left: 4px solid;
+  font-family: var(--font-sans);
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.callout-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.callout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.callout-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.callout-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.callout-body p {
+  margin: 0;
+}
+
+.callout-body p + p {
+  margin-top: 0.75rem;
+}
+
+/* Tip Callout - Green */
+.callout-tip {
+  background-color: var(--callout-tip-bg);
+  border-color: var(--callout-tip-border);
+}
+
+.callout-tip .callout-icon {
+  color: var(--callout-tip-icon);
+}
+
+.callout-tip .callout-title {
+  color: var(--callout-tip-title);
+}
+
+/* Warning Callout - Amber */
+.callout-warning {
+  background-color: var(--callout-warning-bg);
+  border-color: var(--callout-warning-border);
+}
+
+.callout-warning .callout-icon {
+  color: var(--callout-warning-icon);
+}
+
+.callout-warning .callout-title {
+  color: var(--callout-warning-title);
+}
+
+/* Note Callout - Blue */
+.callout-note {
+  background-color: var(--callout-note-bg);
+  border-color: var(--callout-note-border);
+}
+
+.callout-note .callout-icon {
+  color: var(--callout-note-icon);
+}
+
+.callout-note .callout-title {
+  color: var(--callout-note-title);
+}
+
+/* Golden Rule Callout - Gold */
+.callout-golden-rule {
+  background-color: var(--callout-golden-bg);
+  border-color: var(--callout-golden-border);
+  border-left-width: 5px;
+}
+
+.callout-golden-rule .callout-icon {
+  color: var(--callout-golden-icon);
+}
+
+.callout-golden-rule .callout-title {
+  color: var(--callout-golden-title);
+}
+
+/* Key Takeaway Callout - Purple */
+.callout-key-takeaway {
+  background-color: var(--callout-takeaway-bg);
+  border-color: var(--callout-takeaway-border);
+}
+
+.callout-key-takeaway .callout-icon {
+  color: var(--callout-takeaway-icon);
+}
+
+.callout-key-takeaway .callout-title {
+  color: var(--callout-takeaway-title);
+}
+
+/* Example Callout - Gray */
+.callout-example {
+  background-color: var(--callout-example-bg);
+  border-color: var(--callout-example-border);
+}
+
+.callout-example .callout-icon {
+  color: var(--callout-example-icon);
+}
+
+.callout-example .callout-title {
+  color: var(--callout-example-title);
+}
+
+/* Success Callout - Green (different from Tip) */
+.callout-success {
+  background-color: var(--callout-success-bg);
+  border-color: var(--callout-success-border);
+}
+
+.callout-success .callout-icon {
+  color: var(--callout-success-icon);
+}
+
+.callout-success .callout-title {
+  color: var(--callout-success-title);
+}
+
+/* Callout in article content context */
+.article-content .callout {
+  font-family: var(--font-sans);
+}
+
+/* ============================================
+   AD SLOT SYSTEM - Strategic Placements
+   ============================================ */
+
+/* Base Ad Slot Styles */
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background-alt);
+  border: 1px dashed var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ad slot when empty (placeholder state) */
+.ad-slot-placeholder {
+  min-height: 100px;
+}
+
+.ad-slot-placeholder::before {
+  content: 'Advertisement';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* Sidebar Ad Slots */
+.ad-slot-sidebar {
+  width: 300px;
+}
+
+.ad-slot-sidebar-medium {
+  height: 250px;
+}
+
+.ad-slot-sidebar-large {
+  height: 600px;
+}
+
+/* Mid-Article Ad Slot */
+.ad-slot-mid-article {
+  width: 100%;
+  max-width: 720px;
+  min-height: 250px;
+  margin: 2.5rem auto;
+}
+
+/* End of Article Ad Slot */
+.ad-slot-end-article {
+  width: 100%;
+  max-width: 728px;
+  min-height: 90px;
+  margin: 2rem auto;
+}
+
+/* Leaderboard Ad Slot */
+.ad-slot-leaderboard {
+  width: 100%;
+  max-width: 728px;
+  min-height: 90px;
+  margin: 0 auto;
+}
+
+/* Ad label */
+.ad-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Tradoi Banner Specific Styles */
+.tradoi-banner {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: none;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tradoi-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.tradoi-banner-logo {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.75rem;
+}
+
+.tradoi-banner-text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.tradoi-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-link);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.tradoi-banner-cta:hover {
+  background-color: var(--color-link-hover);
+}
+
+/* Responsive Ad Slots */
+@media (max-width: 768px) {
+  .ad-slot-sidebar {
+    display: none;
+  }
+  
+  .ad-slot-mid-article,
+  .ad-slot-end-article {
+    max-width: 100%;
+    min-height: 200px;
+  }
+  
+  .tradoi-banner {
+    padding: 1.25rem;
+  }
+}
+
+/* ============================================
+   ARTICLE LAYOUT - 3 Column System
+   Left TOC | Center Article | Right Ads
+   ============================================ */
+
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 1024px) {
+  .article-layout {
+    grid-template-columns: 220px 1fr;
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .article-layout {
+    grid-template-columns: 220px 1fr 300px;
+  }
+}
+
+/* Left Sidebar - Table of Contents */
+.article-toc-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .article-toc-sidebar {
+    display: block;
+    position: relative;
+  }
+  
+  .article-toc-sticky {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding-right: 1rem;
+  }
+}
+
+/* TOC Styles */
+.toc-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-item {
+  margin-bottom: 0.25rem;
+}
+
+.toc-link {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  padding: 0.375rem 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.toc-link:hover {
+  color: var(--color-link);
+}
+
+.toc-link-active {
+  color: var(--color-link);
+  border-left-color: var(--color-link);
+  font-weight: 500;
+}
+
+.toc-link-h3 {
+  padding-left: 1.5rem;
+  font-size: 12px;
+}
+
+/* Mobile TOC - Collapsible */
+.toc-mobile {
+  display: block;
+  margin-bottom: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .toc-mobile {
+    display: none;
+  }
+}
+
+.toc-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: var(--color-background-alt);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toc-mobile-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.toc-mobile-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  transition: transform 0.2s ease;
+}
+
+.toc-mobile-expanded .toc-mobile-icon {
+  transform: rotate(180deg);
+}
+
+.toc-mobile-content {
+  display: none;
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.toc-mobile-expanded .toc-mobile-content {
+  display: block;
+}
+
+/* Center Column - Article Content */
+.article-main {
+  min-width: 0;
+  max-width: 720px;
+}
+
+@media (min-width: 1024px) {
+  .article-main {
+    margin: 0 auto;
+  }
+}
+
+/* Right Sidebar - Ads */
+.article-ad-sidebar {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .article-ad-sidebar {
+    display: block;
+    position: relative;
+  }
+  
+  .article-ad-sticky {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 }
 
 /* ============================================
@@ -454,5 +1393,27 @@ a {
     content: " (" attr(href) ")";
     font-size: 0.8em;
     color: #666;
+  }
+  
+  .reading-progress {
+    display: none !important;
+  }
+  
+  /* Hide ads and sidebars in print */
+  .ad-slot,
+  .article-toc-sidebar,
+  .article-ad-sidebar,
+  .toc-mobile {
+    display: none !important;
+  }
+  
+  /* Hide callout icons in print */
+  .callout-icon {
+    display: none;
+  }
+  
+  .callout {
+    border-left-width: 2px;
+    padding-left: 1rem;
   }
 }
