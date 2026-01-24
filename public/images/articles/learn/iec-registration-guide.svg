@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="iec-title">
+  <title id="iec-title">IEC Import Export Code Registration Process Flowchart</title>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  
+  <!-- Decorative gradient background -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e0f2fe;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#dbeafe;stop-opacity:0.5" />
+    </linearGradient>
+    
+    <linearGradient id="primary-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0284c7;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="success-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="1200" height="630" fill="url(#bg-gradient)"/>
+  
+  <!-- Title Section -->
+  <text x="600" y="80" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    IEC Registration Guide
+  </text>
+  <text x="600" y="120" font-family="Arial, sans-serif" font-size="24" fill="#64748b" text-anchor="middle">
+    Complete Import Export Code Process
+  </text>
+  
+  <!-- Flowchart Steps -->
+  
+  <!-- Step 1: Visit Portal -->
+  <g>
+    <rect x="80" y="180" width="200" height="90" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <text x="180" y="210" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0ea5e9" text-anchor="middle">
+      Step 1
+    </text>
+    <text x="180" y="235" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Visit DGFT
+    </text>
+    <text x="180" y="255" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Portal
+    </text>
+  </g>
+  
+  <!-- Arrow 1 -->
+  <path d="M 280 225 L 320 225" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 2: Fill Form -->
+  <g>
+    <rect x="320" y="180" width="200" height="90" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <text x="420" y="210" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0ea5e9" text-anchor="middle">
+      Step 2
+    </text>
+    <text x="420" y="235" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Fill Application
+    </text>
+    <text x="420" y="255" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Form
+    </text>
+  </g>
+  
+  <!-- Arrow 2 -->
+  <path d="M 520 225 L 560 225" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 3: Upload Documents -->
+  <g>
+    <rect x="560" y="180" width="200" height="90" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <text x="660" y="210" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0ea5e9" text-anchor="middle">
+      Step 3
+    </text>
+    <text x="660" y="235" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Upload
+    </text>
+    <text x="660" y="255" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Documents
+    </text>
+  </g>
+  
+  <!-- Arrow 3 -->
+  <path d="M 760 225 L 800 225" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 4: Pay Fee -->
+  <g>
+    <rect x="800" y="180" width="200" height="90" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <text x="900" y="210" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0ea5e9" text-anchor="middle">
+      Step 4
+    </text>
+    <text x="900" y="235" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Pay ₹500
+    </text>
+    <text x="900" y="255" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Fee
+    </text>
+  </g>
+  
+  <!-- Arrow down from Step 4 -->
+  <path d="M 900 270 L 900 310" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 5: OTP Verification -->
+  <g>
+    <rect x="800" y="310" width="200" height="90" rx="8" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <text x="900" y="340" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0ea5e9" text-anchor="middle">
+      Step 5
+    </text>
+    <text x="900" y="365" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Aadhaar OTP
+    </text>
+    <text x="900" y="385" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle">
+      Verification
+    </text>
+  </g>
+  
+  <!-- Arrow left from Step 5 -->
+  <path d="M 800 355 L 520 355" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 6: Download Certificate -->
+  <g>
+    <rect x="320" y="310" width="200" height="90" rx="8" fill="url(#success-gradient)" stroke="#10b981" stroke-width="3"/>
+    <text x="420" y="340" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      Step 6
+    </text>
+    <text x="420" y="365" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">
+      Download
+    </text>
+    <text x="420" y="385" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">
+      e-IEC Certificate
+    </text>
+  </g>
+  
+  <!-- Info Box - Required Documents -->
+  <g>
+    <rect x="80" y="440" width="280" height="150" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="80" y="440" width="280" height="40" rx="8" fill="url(#primary-gradient)"/>
+    <text x="220" y="465" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      Required Documents
+    </text>
+    <text x="95" y="505" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • PAN Card
+    </text>
+    <text x="95" y="530" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Aadhaar Card
+    </text>
+    <text x="95" y="555" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Bank Certificate
+    </text>
+    <text x="95" y="580" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Address Proof
+    </text>
+  </g>
+  
+  <!-- Info Box - Key Facts -->
+  <g>
+    <rect x="400" y="440" width="280" height="150" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="400" y="440" width="280" height="40" rx="8" fill="url(#primary-gradient)"/>
+    <text x="540" y="465" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      Key Facts
+    </text>
+    <text x="415" y="505" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Fee: ₹500 only
+    </text>
+    <text x="415" y="530" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Processing: 1-2 days
+    </text>
+    <text x="415" y="555" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • Validity: Lifetime
+    </text>
+    <text x="415" y="580" font-family="Arial, sans-serif" font-size="13" fill="#1e293b">
+      • IEC = PAN number
+    </text>
+  </g>
+  
+  <!-- Info Box - Warning -->
+  <g>
+    <rect x="720" y="440" width="400" height="150" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="720" y="440" width="400" height="40" rx="8" fill="#ef4444"/>
+    <text x="920" y="465" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      ⚠️ Warning
+    </text>
+    <text x="735" y="505" font-family="Arial, sans-serif" font-size="13" fill="#7f1d1d">
+      Beware of fake websites charging
+    </text>
+    <text x="735" y="530" font-family="Arial, sans-serif" font-size="13" fill="#7f1d1d">
+      ₹2,000-₹5,000 for IEC registration.
+    </text>
+    <text x="735" y="555" font-family="Arial, sans-serif" font-size="13" fill="#7f1d1d">
+      Official DGFT portal charges only ₹500.
+    </text>
+    <text x="735" y="580" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#7f1d1d">
+      Use: dgft.gov.in
+    </text>
+  </g>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#94a3b8" />
+    </marker>
+  </defs>
+  
+  <!-- Branding -->
+  <text x="600" y="620" font-family="Arial, sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">
+    Trade in Bharat | Complete Guide to IEC Registration
+  </text>
+</svg>

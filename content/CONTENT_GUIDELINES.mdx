@@ -2,8 +2,8 @@
 title: "Trade in Bharat Content Guidelines"
 description: "Essential guidelines for creating high-quality, SEO-optimized content for Trade in Bharat. Read this before writing any article."
 author: "Trade in Bharat Editorial Team"
-version: "1.0"
-lastUpdated: "2026-01-23"
+version: "1.1"
+lastUpdated: "2026-01-24"
 ---
 
 # Trade in Bharat Content Guidelines
@@ -228,6 +228,16 @@ Before submitting any draft, verify:
 - Use images that add value, not just decoration
 - Compress images for fast loading
 
+**Featured Image Policy:**
+
+**Do NOT generate or create featured images.** Featured images will be provided manually by the editorial team. When writing content:
+
+1. Leave the `featuredImage` frontmatter field empty or with a placeholder path
+2. Wait for the provided image before publishing
+3. Only add the exact image path provided to the frontmatter
+
+This ensures consistent, high-quality visuals across all articles and saves unnecessary effort on image generation.
+
 ### Meta Description
 
 - 150-160 characters
@@ -251,7 +261,23 @@ Most readers scan before reading. Make it easy:
 
 ### Table of Contents
 
-Include for articles over 1,500 words. Use anchor links to each major section.
+**Do NOT include a manual Table of Contents section within article content.**
+
+The website has an auto-generated sidebar Table of Contents that:
+- Appears on the left side of the article
+- Highlights the current section as the reader scrolls
+- Provides smooth navigation to any section
+
+Since this component handles navigation automatically, adding a manual `## Table of Contents` section with anchor links inside the article is redundant and should be avoided.
+
+**Remove any existing inline TOC sections** like:
+```
+## Table of Contents
+- [Section 1](#section-1)
+- [Section 2](#section-2)
+```
+
+The sidebar TOC is the standard—let it do its job.
 
 ### When to Use Bullet Points
 
@@ -362,17 +388,31 @@ featuredImageAlt: "Descriptive alt text for the image"
 
 To make articles more interactive and visually appealing, use these pre-built callout components. They automatically apply consistent styling across all articles.
 
-### Available Callouts
+### Use Callouts Instead of Blockquotes
 
-| Component | Purpose | When to Use |
-|-----------|---------|-------------|
-| `<Tip>` | Best practices, pro tips | Helpful advice that improves outcomes |
-| `<Warning>` | Cautions, things to avoid | Critical warnings about mistakes or risks |
-| `<Note>` | Important information | Additional context that readers should notice |
-| `<GoldenRule>` | Must-know principles | Fundamental rules that should never be broken |
-| `<KeyTakeaway>` | Summary points | Main conclusions or key learnings |
-| `<Example>` | Demonstrations | Code examples or practical demonstrations |
-| `<Success>` | Positive outcomes | Confirmation of correct approach |
+**Do NOT use plain blockquotes (`>`) for important notes, warnings, or tips.** Instead, use the appropriate colored callout component.
+
+Plain blockquotes should only be used for actual quotes from people or documents. For all other highlighted information, use the callout components below.
+
+### Available Callouts with Color Coding
+
+| Component | Color | Purpose | When to Use |
+|-----------|-------|---------|-------------|
+| `<Tip>` | Green | Best practices, pro tips | Helpful advice that improves outcomes |
+| `<Success>` | Green | Positive outcomes | Confirmation of correct approach |
+| `<Warning>` | Amber | Cautions, things to avoid | Critical warnings about mistakes or risks |
+| `<Note>` | Blue | Important information | Additional context that readers should notice |
+| `<GoldenRule>` | Gold | Must-know principles | Fundamental rules that should never be broken |
+| `<KeyTakeaway>` | Purple | Summary points | Main conclusions or key learnings |
+| `<Example>` | Gray | Demonstrations | Code examples or practical demonstrations |
+
+**Choose the right color for the right context:**
+- **Green** (Tip, Success): Positive, helpful, "do this" advice
+- **Amber** (Warning): Cautions, risks, "watch out" alerts
+- **Blue** (Note): Neutral important information
+- **Gold** (GoldenRule): Critical principles that must be followed
+- **Purple** (KeyTakeaway): Summary and conclusion points
+- **Gray** (Example): Demonstrations and code samples
 
 ### Usage Examples
 

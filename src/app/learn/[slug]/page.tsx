@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getArticle, getAllSlugs, getRelatedArticles } from '@/lib/content';
 import { markdownToHtml } from '@/lib/markdown';
 import ArticleLayout from '@/components/articles/ArticleLayout';
+import { siteConfig } from '@/lib/config';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,24 +22,49 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Article Not Found' };
   }
 
+  const canonicalUrl = `${siteConfig.url}/learn/${slug}`;
+  const ogImageUrl = article.featuredImage
+    ? new URL(article.featuredImage, siteConfig.url).toString()
+    : undefined;
+
   return {
     title: article.title,
     description: article.description,
+    keywords: article.tags,
+    authors: [{ name: article.author }],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: article.title,
       description: article.description,
       type: 'article',
+      url: canonicalUrl,
+      siteName: siteConfig.name,
+      locale: 'en_IN',
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       authors: [article.author],
       tags: article.tags,
-      images: article.featuredImage ? [{ url: article.featuredImage }] : undefined,
+      images: ogImageUrl
+        ? [
+            {
+              url: ogImageUrl,
+              alt: article.featuredImageAlt || article.title,
+            },
+          ]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description: article.description,
-      images: article.featuredImage ? [article.featuredImage] : undefined,
+      images: ogImageUrl ? [ogImageUrl] : undefined,
+      creator: '@tradeinbharat',
     },
   };
 }
