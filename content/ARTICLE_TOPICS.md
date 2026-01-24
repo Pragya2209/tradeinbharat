@@ -431,6 +431,7 @@
 - What is Udyam Registration (Learn) - Updated Jan 2026 (New Criteria)
 - China Supply Slowdown Opportunity (Opportunities)
 - How to Find HS Code for Your Product (Learn) - Added Jan 2026
+- Green Products Export: Sustainability as Competitive Advantage (Opportunities) - Added Jan 2026
 
 ### Topics to Update Quarterly
 - Policy articles (regulations change)
