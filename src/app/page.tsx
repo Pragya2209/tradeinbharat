@@ -427,25 +427,25 @@ export default function HomePage() {
   const essentialGuides = getArticlesBySlugs(featuredGuides);
 
   // WSJ-style layout distribution (adapts to available content):
-  // Left column: Recent articles (text-only)
-  // Center column: "Essential Guides" slideshow with curated articles
-  // Right column: Latest articles with thumbnails
+  // Left column: Text-only articles (4/12 = 33%)
+  // Center column: Essential Guides slideshow (5/12 = 42%)
+  // Right column: Latest articles with thumbnails (3/12 = 25%)
 
   // Distribute articles based on available count
   const totalArticles = recentArticles.length;
 
-  // Left column: Recent articles that aren't in essential guides
+  // Left column: Recent articles that aren't in essential guides (reduce to 3 for less text-heavy feel)
   const leftColumnArticles = recentArticles
     .filter(article => !featuredGuides.includes(article.slug as typeof featuredGuides[number]))
-    .slice(0, 4);
+    .slice(0, 3);
 
-  // Right column: More recent articles
+  // Right column: More recent articles (increase to 5 for better fill)
   const rightColumnArticles = recentArticles
     .filter(article =>
       !featuredGuides.includes(article.slug as typeof featuredGuides[number]) &&
       !leftColumnArticles.some(a => a.slug === article.slug)
     )
-    .slice(0, 4);
+    .slice(0, 5);
 
   // Check if we have enough content to show the right column
   const showRightColumn = rightColumnArticles.length > 0;
@@ -467,10 +467,10 @@ export default function HomePage() {
             <h2 className="section-header-title">Top Stories</h2>
           </div>
 
-          {/* Three Column Layout - WSJ Style - Optimized spacing */}
+          {/* Three Column Layout - WSJ Style - Rebalanced proportions */}
           <div className={`grid ${showRightColumn ? 'lg:grid-cols-12' : 'lg:grid-cols-9'} gap-0`}>
-            {/* LEFT COLUMN: Text-only articles (5/12 or 5/9) */}
-            <div className={`${showRightColumn ? 'lg:col-span-5' : 'lg:col-span-5'} lg:pr-6 lg:border-r border-[#e0e0e0]`}>
+            {/* LEFT COLUMN: Text-only articles (4/12 or 4/9 = 33%) */}
+            <div className={`${showRightColumn ? 'lg:col-span-4' : 'lg:col-span-4'} lg:pr-6 lg:border-r border-[#e0e0e0]`}>
               {leftColumnArticles.length > 0 ? (
                 <div className="divide-y divide-[#e0e0e0]">
                   {leftColumnArticles.map((article, index) => (
@@ -493,8 +493,8 @@ export default function HomePage() {
               )}
             </div>
 
-            {/* CENTER COLUMN: Essential Guides Slideshow (4/12 or 4/9) */}
-            <div className={`${showRightColumn ? 'lg:col-span-4 lg:px-5 lg:border-r border-[#e8e8e8]' : 'lg:col-span-4 lg:pl-6'} mt-8 lg:mt-0`}>
+            {/* CENTER COLUMN: Essential Guides Slideshow (5/12 or 5/9 = 42%) */}
+            <div className={`${showRightColumn ? 'lg:col-span-5 lg:px-6 lg:border-r border-[#e8e8e8]' : 'lg:col-span-5 lg:pl-6'} mt-8 lg:mt-0`}>
               {/* Header for Essential Guides */}
               <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#0d7a3e] pb-2 border-b border-[#e0e0e0] mb-4 flex items-center gap-2">
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -506,7 +506,7 @@ export default function HomePage() {
               <FeaturedSlideshow articles={essentialGuides.length > 0 ? essentialGuides : recentArticles} />
             </div>
 
-            {/* RIGHT COLUMN: Latest section with thumbnails (3/12) - Only show if we have content */}
+            {/* RIGHT COLUMN: Latest section with thumbnails (3/12 = 25%) - Only show if we have content */}
             {showRightColumn && (
               <div className="lg:col-span-3 lg:pl-5 mt-8 lg:mt-0">
                 <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#555] pb-2 border-b-2 border-[#1a1a1a] mb-0">
@@ -605,18 +605,18 @@ export default function HomePage() {
         <div className="container relative">
           <div className="max-w-xl mx-auto text-center">
             {/* Network Badge */}
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#666] mb-4">
+            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#999] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0066cc]" />
               From the Tradoi Network
             </span>
 
             {/* Headline */}
-            <h2 className="text-[26px] md:text-[32px] font-serif font-bold leading-[1.1] text-white tracking-[-0.025em]">
+            <h2 className="text-[26px] md:text-[32px] font-serif font-bold leading-[1.1] text-white tracking-[-0.025em]" style={{ color: '#ffffff' }}>
               Ready to grow your business?
             </h2>
 
             {/* Description */}
-            <p className="mt-4 text-[15px] text-[#999] leading-[1.6] max-w-md mx-auto">
+            <p className="mt-4 text-[15px] text-[#c0c0c0] leading-[1.6] max-w-md mx-auto">
               Join thousands of Indian businesses on Tradoi — India&apos;s most trusted B2B marketplace
               for verified buyers and sellers.
             </p>
@@ -628,6 +628,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-white text-[#111] text-[12px] font-bold tracking-[0.06em] hover:bg-[#f0f0f0] transition-all duration-150 uppercase rounded-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                style={{ color: '#111111' }}
               >
                 Visit Tradoi Marketplace
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -637,7 +638,7 @@ export default function HomePage() {
             </div>
 
             {/* Trust indicator */}
-            <p className="mt-6 text-[11px] text-[#555] flex items-center justify-center gap-2">
+            <p className="mt-6 text-[11px] text-[#888] flex items-center justify-center gap-2">
               <svg className="w-3.5 h-3.5 text-[#0d7a3e]" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>

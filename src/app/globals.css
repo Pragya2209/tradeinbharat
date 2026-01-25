@@ -180,6 +180,44 @@ a {
 }
 
 /* ============================================
+   RESPONSIVE NAVIGATION - Explicit Rules
+   Force hide/show for mobile vs desktop nav
+   ============================================ */
+
+/* Desktop navigation - hidden on mobile, visible on desktop */
+.desktop-nav-row {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav-row {
+    display: flex !important;
+  }
+}
+
+/* Mobile navigation - visible on mobile, hidden on desktop */
+.mobile-nav-row {
+  display: flex !important;
+}
+
+@media (min-width: 768px) {
+  .mobile-nav-row {
+    display: none !important;
+  }
+}
+
+/* Mobile menu dropdown - hidden on desktop */
+.mobile-menu-dropdown {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-dropdown {
+    display: none !important;
+  }
+}
+
+/* ============================================
    LAYOUT
    ============================================ */
 

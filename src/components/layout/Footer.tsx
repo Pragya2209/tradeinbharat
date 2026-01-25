@@ -6,10 +6,10 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1a1a1a] text-[#d0d0d0]">
+    <footer className="bg-[#1a1a1a] text-[#d0d0d0] mt-16">
       {/* Main Footer */}
       <div className="border-b border-[#333]">
-        <div className="container py-12 md:py-14">
+        <div className="container py-20 md:py-24" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
           <div className="grid md:grid-cols-4 gap-10 md:gap-12">
             {/* Brand Column */}
             <div className="md:col-span-1">
@@ -37,8 +37,8 @@ export default function Footer() {
 
             {/* Categories Column */}
             <div>
-              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
-                Categories
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#ffffff] mb-5 pb-3 border-b border-[#444]" style={{ color: '#ffffff' }}>
+                CATEGORIES
               </h3>
               <ul className="space-y-3">
                 {siteConfig.mainNav.map((item) => (
@@ -56,8 +56,8 @@ export default function Footer() {
 
             {/* Company Column */}
             <div>
-              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
-                Company
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#ffffff] mb-5 pb-3 border-b border-[#444]" style={{ color: '#ffffff' }}>
+                COMPANY
               </h3>
               <ul className="space-y-3">
                 <li>
@@ -98,15 +98,15 @@ export default function Footer() {
 
             {/* Connect & Newsletter Column */}
             <div>
-              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-5 pb-3 border-b border-[#444]">
-                Connect
+              <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#ffffff] mb-5 pb-3 border-b border-[#444]" style={{ color: '#ffffff' }}>
+                CONNECT
               </h3>
               <div className="flex items-center gap-3">
                 <a
                   href={siteConfig.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#ff0000] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#ff0000] hover:bg-[#2a2a2a] rounded transition-all duration-150"
                   aria-label="YouTube"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@ export default function Footer() {
                   href={siteConfig.social.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-white bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-white hover:bg-[#2a2a2a] rounded transition-all duration-150"
                   aria-label="Twitter"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -128,7 +128,7 @@ export default function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#0077b5] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#0077b5] hover:bg-[#2a2a2a] rounded transition-all duration-150"
                   aria-label="LinkedIn"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function Footer() {
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#e4405f] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#e4405f] hover:bg-[#2a2a2a] rounded transition-all duration-150"
                   aria-label="Instagram"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -150,7 +150,7 @@ export default function Footer() {
                   href={siteConfig.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#1877f2] bg-[#252525] hover:bg-[#333] rounded transition-all duration-150"
+                  className="w-10 h-10 flex items-center justify-center text-[#d0d0d0] hover:text-[#1877f2] hover:bg-[#2a2a2a] rounded transition-all duration-150"
                   aria-label="Facebook"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -159,15 +159,14 @@ export default function Footer() {
                 </a>
               </div>
 
-              {/* Newsletter - With proper state management and improved visibility */}
+              {/* Newsletter */}
               <div className="mt-8 pt-6 border-t border-[#444]">
-                <h4 className="text-[13px] font-bold uppercase tracking-[0.1em] text-white mb-4">
-                  Newsletter
+                <h4 className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#ffffff] mb-4" style={{ color: '#ffffff' }}>
+                  NEWSLETTER
                 </h4>
-                <p className="text-[14px] text-[#b0b0b0] mb-4 leading-[1.6]">
+                <p className="text-[14px] text-[#c5c5c5] mb-4 leading-[1.6]">
                   Get the latest business & trade insights delivered to your inbox.
                 </p>
-                {/* Newsletter Form with improved visibility */}
                 <NewsletterForm variant="dark" />
               </div>
             </div>
@@ -175,9 +174,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar - Better contrast and sizing */}
+      {/* Bottom Bar */}
       <div className="bg-[#111]">
-        <div className="container py-6">
+        <div className="container py-10" style={{ paddingTop: '2.5rem', paddingBottom: '2.5rem' }}>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[14px] text-[#999]">
             <p className="font-medium">
               © {currentYear} Trade in Bharat. All rights reserved.

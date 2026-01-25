@@ -80,23 +80,24 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
 
   return (
     <>
-      {/* Main Header - Always visible */}
-      <header className="bg-white">
-        {/* Black Authority Strip - Better contrast */}
+      {/* Main Header - Always in DOM for consistent layout, hidden when scrolled */}
+      <header className={`bg-white transition-opacity duration-200 ${scrolled ? 'opacity-0 pointer-events-none h-0 overflow-hidden' : 'opacity-100'}`}>
+        {/* Black Authority Strip */}
         <div className="bg-[#111]">
           <div className="container flex items-center justify-between h-9 text-[12px]">
             {/* Left side - Date */}
             <div className="flex items-center">
-              <span className="text-[#e0e0e0] font-medium tracking-wide">{currentDate}</span>
+              <span className="text-white font-medium tracking-wide">{currentDate}</span>
             </div>
 
-            {/* Right side - Links - Improved contrast */}
+            {/* Right side - Links */}
             <div className="flex items-center gap-5">
               <a
                 href={siteConfig.tradoi.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:flex items-center gap-1.5 text-[#e0e0e0] hover:text-white transition-colors duration-150 font-semibold tracking-wide"
+                className="hidden md:flex items-center gap-1.5 text-[#ffffff] hover:text-[#ffffff] transition-colors duration-150 font-semibold tracking-wide"
+                style={{ color: '#ffffff' }}
               >
                 Tradoi Marketplace
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -108,26 +109,25 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                 href={siteConfig.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#e0e0e0] hover:text-[#ff6666] transition-colors duration-150 font-semibold"
+                className="flex items-center gap-2 text-[#ffffff] hover:text-[#ff6666] transition-colors duration-150 font-semibold"
+                style={{ color: '#ffffff' }}
               >
                 <svg className="w-5 h-5" fill="#ff0000" viewBox="0 0 24 24">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
-                <span className="hidden sm:inline text-[11px] uppercase tracking-wider font-semibold">YouTube</span>
+                <span className="hidden sm:inline text-[11px] uppercase tracking-wider font-semibold text-[#ffffff]">YouTube</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* WSJ-Style Masthead - Bold, Authoritative, Centered */}
+        {/* WSJ-Style Masthead */}
         <div className="py-5 md:py-6 border-b border-[#1a1a1a]">
           <div className="container text-center">
             <Link href="/" className="inline-block group">
-              {/* Main Masthead - WSJ-inspired bold condensed style */}
               <h1 className="masthead-title text-[32px] md:text-[44px] lg:text-[52px] tracking-[-0.04em] text-[#111] leading-[0.9]">
                 TRADE IN BHARAT
               </h1>
-              {/* Decorative line + Tagline */}
               <div className="mt-2 md:mt-3 flex items-center justify-center gap-4">
                 <div className="h-[2px] w-12 md:w-16 bg-[#c41e3a]" />
                 <p className="text-[9px] md:text-[10px] tracking-[0.2em] text-[#666] uppercase font-semibold">
@@ -139,78 +139,62 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
           </div>
         </div>
 
-        {/* Main Navigation Bar - WSJ Style */}
+        {/* Main Navigation Bar */}
         <nav className="border-b-[3px] border-[#111] bg-white">
           <div className="container">
-            {/* Desktop Navigation */}
-            <div className="hidden md:block">
-              <div className="flex items-center justify-center h-[46px]">
-                {/* Home Icon */}
-                <Link
-                  href="/"
-                  className="flex items-center justify-center w-10 h-10 text-[#444] hover:text-[#111] transition-colors duration-150"
-                  aria-label="Home"
-                >
-                  <HomeIcon className="w-[18px] h-[18px]" />
-                </Link>
-
-                {/* Divider */}
-                <div className="w-px h-5 bg-[#ddd] mx-2" />
-
-                {/* Category Navigation with WSJ-style colored underlines */}
-                {siteConfig.mainNav.map((item) => {
-                  const accentColor = categoryColors[item.href] || '#c41e3a';
-                  const active = isActive(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`nav-link relative h-[46px] flex items-center px-4 text-[11px] font-bold tracking-[0.08em] transition-colors duration-150 uppercase ${active ? 'text-[#000]' : 'text-[#222] hover:text-[#000]'
-                        }`}
-                      style={{ '--accent-color': accentColor } as React.CSSProperties}
-                      aria-current={active ? 'page' : undefined}
-                    >
-                      {item.title}
-                      {/* Colored underline - always visible when active, hover for others */}
-                      <span
-                        className={`absolute bottom-0 left-2 right-2 h-[3px] transition-transform duration-200 origin-left ${active ? 'scale-x-100' : 'scale-x-0 hover-underline'
-                          }`}
-                        style={{ backgroundColor: accentColor }}
-                      />
-                    </Link>
-                  );
-                })}
-
-                {/* Divider */}
-                <div className="w-px h-5 bg-[#ddd] mx-2" />
-
-                {/* Search Button */}
-                <button
-                  onClick={handleSearchClick}
-                  className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold tracking-[0.04em] text-[#444] hover:text-[#111] transition-colors duration-150 uppercase"
-                  aria-label="Search"
-                >
-                  <SearchIcon className="w-4 h-4" />
-                  <span>Search</span>
-                </button>
-
-                {/* Subscribe Button - Vibrant Blue */}
-                <button
-                  onClick={handleSubscribeClick}
-                  className="ml-3 px-6 py-2.5 bg-[#0066FF] text-white text-[10px] font-bold tracking-[0.1em] hover:bg-[#0055DB] hover:-translate-y-0.5 hover:shadow-md transition-all duration-150 uppercase rounded"
-                >
-                  Subscribe
-                </button>
-              </div>
+            {/* Desktop Navigation - ONLY visible on md+ screens */}
+            <div className="desktop-nav-row hidden md:flex items-center justify-center h-[46px]">
+              <Link
+                href="/"
+                className="flex items-center justify-center w-10 h-10 text-[#444] hover:text-[#111] transition-colors duration-150"
+                aria-label="Home"
+              >
+                <HomeIcon className="w-[18px] h-[18px]" />
+              </Link>
+              <div className="w-px h-5 bg-[#ddd] mx-2" />
+              {siteConfig.mainNav.map((item) => {
+                const accentColor = categoryColors[item.href] || '#c41e3a';
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`nav-link relative h-[46px] flex items-center px-4 text-[11px] font-bold tracking-[0.08em] transition-colors duration-150 uppercase ${active ? 'text-[#000]' : 'text-[#222] hover:text-[#000]'}`}
+                    style={{ '--accent-color': accentColor } as React.CSSProperties}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.title}
+                    <span
+                      className={`absolute bottom-0 left-2 right-2 h-[3px] transition-transform duration-200 origin-left ${active ? 'scale-x-100' : 'scale-x-0 hover-underline'}`}
+                      style={{ backgroundColor: accentColor }}
+                    />
+                  </Link>
+                );
+              })}
+              <div className="w-px h-5 bg-[#ddd] mx-2" />
+              <button
+                onClick={handleSearchClick}
+                className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold tracking-[0.04em] text-[#444] hover:text-[#111] transition-colors duration-150 uppercase"
+                aria-label="Search"
+              >
+                <SearchIcon className="w-4 h-4" />
+                <span>Search</span>
+              </button>
+              <button
+                onClick={handleSubscribeClick}
+                className="ml-3 px-6 py-2.5 bg-[#0066FF] text-white text-[10px] font-bold tracking-[0.1em] hover:bg-[#0055DB] hover:-translate-y-0.5 hover:shadow-md transition-all duration-150 uppercase rounded"
+              >
+                Subscribe
+              </button>
             </div>
 
-            {/* Mobile Navigation */}
-            <div className="md:hidden flex items-center justify-between h-[50px]">
-              {/* Left: Menu toggle - Cleaner without text */}
+            {/* Mobile Navigation - ONLY visible on < md screens */}
+            <div className="mobile-nav-row flex md:hidden items-center justify-between h-[50px]">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 -ml-2 text-[#222] hover:text-[#000] transition-colors duration-150"
                 aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   {mobileMenuOpen ? (
@@ -220,13 +204,9 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                   )}
                 </svg>
               </button>
-
-              {/* Center: Compact masthead */}
               <Link href="/" className="masthead-title-compact text-[18px] tracking-[-0.03em] text-[#111]">
                 TRADE IN BHARAT
               </Link>
-
-              {/* Right: Search + Subscribe */}
               <div className="flex items-center gap-1">
                 <button
                   onClick={handleSearchClick}
@@ -245,20 +225,18 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
             </div>
           </div>
 
-          {/* Mobile Menu - Enhanced */}
-          <div className={`md:hidden border-t border-[#e0e0e0] bg-[#fafafa] overflow-hidden transition-all duration-300 ease-out ${mobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
+          {/* Mobile Menu */}
+          <div className={`mobile-menu-dropdown md:hidden border-t border-[#e0e0e0] bg-[#fafafa] overflow-hidden transition-all duration-300 ease-out ${mobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
             <div className="container py-3">
-              {/* Home Link */}
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 py-3 text-[12px] font-bold text-[#222] hover:text-[#000] border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150"
+                className={`flex items-center gap-3 py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 ${isActive('/') ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'}`}
+                aria-current={isActive('/') ? 'page' : undefined}
               >
                 <HomeIcon className="w-4 h-4" />
                 Home
               </Link>
-
-              {/* Category Links with colored left border */}
               {siteConfig.mainNav.map((item) => {
                 const accentColor = categoryColors[item.href] || '#c41e3a';
                 const active = isActive(item.href);
@@ -267,8 +245,7 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 pl-3 ${active ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'
-                      }`}
+                    className={`flex items-center justify-between py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 pl-3 ${active ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'}`}
                     style={{ borderLeftWidth: active ? '4px' : '3px', borderLeftColor: accentColor }}
                     aria-current={active ? 'page' : undefined}
                   >
@@ -279,8 +256,6 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                   </Link>
                 );
               })}
-
-              {/* Tradoi Link */}
               <a
                 href={siteConfig.tradoi.url}
                 target="_blank"
@@ -297,31 +272,16 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
         </nav>
       </header>
 
-      {/* Sticky Header - Simplified without large masthead */}
-      <div
-        className={`fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#e0e0e0] transition-all duration-300 ease-out ${scrolled
-            ? 'translate-y-0 opacity-100 shadow-md'
-            : '-translate-y-full opacity-0 pointer-events-none'
-          }`}
-      >
-        {/* Simplified Navigation Bar */}
-        <div className="bg-white">
+      {/* Sticky Header - Always in DOM, visible when scrolled */}
+      <header className={`fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#e0e0e0] shadow-md transition-all duration-200 ${scrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
+        <nav className="bg-white">
           <div className="container">
             {/* Desktop Sticky Nav */}
-            <div className="hidden md:flex items-center justify-center h-[42px]">
-              {/* Home Icon */}
-              <Link
-                href="/"
-                className="flex items-center justify-center w-8 h-8 text-[#444] hover:text-[#111] transition-colors duration-150"
-                aria-label="Home"
-              >
+            <div className="desktop-nav-row hidden md:flex items-center justify-center h-[42px]">
+              <Link href="/" className="flex items-center justify-center w-8 h-8 text-[#444] hover:text-[#111] transition-colors duration-150" aria-label="Home">
                 <HomeIcon className="w-4 h-4" />
               </Link>
-
-              {/* Divider */}
               <div className="w-px h-4 bg-[#ddd] mx-2" />
-
-              {/* Category Navigation */}
               {siteConfig.mainNav.map((item) => {
                 const accentColor = categoryColors[item.href] || '#c41e3a';
                 const active = isActive(item.href);
@@ -329,24 +289,18 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`nav-link relative h-[42px] flex items-center px-3 text-[10px] font-bold tracking-[0.08em] transition-colors duration-150 uppercase ${active ? 'text-[#000]' : 'text-[#222] hover:text-[#000]'
-                      }`}
+                    className={`nav-link relative h-[42px] flex items-center px-3 text-[10px] font-bold tracking-[0.08em] transition-colors duration-150 uppercase ${active ? 'text-[#000]' : 'text-[#222] hover:text-[#000]'}`}
                     aria-current={active ? 'page' : undefined}
                   >
                     {item.title}
                     <span
-                      className={`absolute bottom-0 left-1 right-1 h-[3px] transition-transform duration-200 origin-left ${active ? 'scale-x-100' : 'scale-x-0 hover-underline'
-                        }`}
+                      className={`absolute bottom-0 left-1 right-1 h-[3px] transition-transform duration-200 origin-left ${active ? 'scale-x-100' : 'scale-x-0 hover-underline'}`}
                       style={{ backgroundColor: accentColor }}
                     />
                   </Link>
                 );
               })}
-
-              {/* Divider */}
               <div className="w-px h-4 bg-[#ddd] mx-2" />
-
-              {/* Search Button */}
               <button
                 onClick={handleSearchClick}
                 className="flex items-center gap-1 px-2 py-1.5 text-[10px] font-bold tracking-[0.04em] text-[#444] hover:text-[#111] transition-colors duration-150 uppercase"
@@ -355,8 +309,6 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                 <SearchIcon className="w-4 h-4" />
                 <span>Search</span>
               </button>
-
-              {/* Subscribe Button - Vibrant Blue */}
               <button
                 onClick={handleSubscribeClick}
                 className="ml-2 px-4 py-2 bg-[#0066FF] text-white text-[9px] font-bold tracking-[0.1em] hover:bg-[#0055DB] transition-colors duration-150 uppercase rounded"
@@ -366,8 +318,7 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
             </div>
 
             {/* Mobile Sticky Nav */}
-            <div className="md:hidden flex items-center justify-between h-[44px]">
-              {/* Menu toggle - Clean icon only */}
+            <div className="mobile-nav-row flex md:hidden items-center justify-between h-[44px]">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 -ml-2 text-[#222] hover:text-[#000] transition-colors"
@@ -382,13 +333,9 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
                   )}
                 </svg>
               </button>
-
-              {/* Compact Logo - Smaller in sticky header */}
               <Link href="/" className="text-[14px] font-bold tracking-[-0.01em] text-[#111] uppercase">
                 TRADE IN BHARAT
               </Link>
-
-              {/* Actions */}
               <div className="flex items-center gap-1">
                 <button onClick={handleSearchClick} className="p-2 text-[#444] hover:text-[#111] transition-colors" aria-label="Search">
                   <SearchIcon className="w-4 h-4" />
@@ -402,60 +349,53 @@ export default function Header({ onSearchClick, onSubscribeClick }: HeaderProps)
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Sticky Header Mobile Menu - Duplicate for when scrolled */}
-        <div className={`md:hidden border-t border-[#e0e0e0] bg-[#fafafa] overflow-hidden transition-all duration-300 ease-out ${mobileMenuOpen && scrolled ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
-          <div className="container py-3">
-            {/* Home Link */}
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-3 py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 ${isActive('/') ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'
-                }`}
-              aria-current={isActive('/') ? 'page' : undefined}
-            >
-              <HomeIcon className="w-4 h-4" />
-              Home
-            </Link>
-
-            {/* Category Links with colored left border */}
-            {siteConfig.mainNav.map((item) => {
-              const accentColor = categoryColors[item.href] || '#c41e3a';
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 pl-3 ${active ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'
-                    }`}
-                  style={{ borderLeftWidth: active ? '4px' : '3px', borderLeftColor: accentColor }}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {item.title}
-                  <svg className={`w-4 h-4 ${active ? 'text-[#666]' : 'text-[#bbb]'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              );
-            })}
-
-            {/* Tradoi Link */}
-            <a
-              href={siteConfig.tradoi.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between py-3 text-[12px] font-bold text-[#0066cc] mt-3 pt-3 border-t-2 border-[#e0e0e0] uppercase tracking-[0.06em]"
-            >
-              Visit Tradoi Marketplace
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
+          {/* Mobile Menu - Only shows for sticky header when scrolled */}
+          <div className={`mobile-menu-dropdown md:hidden border-t border-[#e0e0e0] bg-[#fafafa] overflow-hidden transition-all duration-300 ease-out ${mobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
+            <div className="container py-3">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-3 py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 ${isActive('/') ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'}`}
+                aria-current={isActive('/') ? 'page' : undefined}
+              >
+                <HomeIcon className="w-4 h-4" />
+                Home
+              </Link>
+              {siteConfig.mainNav.map((item) => {
+                const accentColor = categoryColors[item.href] || '#c41e3a';
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between py-3 text-[12px] font-bold border-b border-[#e8e8e8] uppercase tracking-[0.08em] transition-colors duration-150 pl-3 ${active ? 'text-[#000] bg-[#f0f0f0]' : 'text-[#222] hover:text-[#000]'}`}
+                    style={{ borderLeftWidth: active ? '4px' : '3px', borderLeftColor: accentColor }}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.title}
+                    <svg className={`w-4 h-4 ${active ? 'text-[#666]' : 'text-[#bbb]'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </Link>
+                );
+              })}
+              <a
+                href={siteConfig.tradoi.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between py-3 text-[12px] font-bold text-[#0066cc] mt-3 pt-3 border-t-2 border-[#e0e0e0] uppercase tracking-[0.06em]"
+              >
+                Visit Tradoi Marketplace
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
+        </nav>
+      </header>
     </>
   );
 }
