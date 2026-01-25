@@ -153,3 +153,22 @@ export function searchArticles(query: string): Article[] {
     article.tags.some(tag => tag.toLowerCase().includes(lowerQuery))
   );
 }
+
+/**
+ * Get articles by slugs (for curated/featured lists)
+ * Returns articles in the order of the slugs provided
+ */
+export function getArticlesBySlugs(slugs: readonly string[]): Article[] {
+  const allArticles = getAllArticles();
+  const articleMap = new Map<string, Article>();
+  
+  // Create a map of slug to article for O(1) lookup
+  for (const article of allArticles) {
+    articleMap.set(article.slug, article);
+  }
+  
+  // Return articles in the order of slugs provided
+  return slugs
+    .map(slug => articleMap.get(slug))
+    .filter((article): article is Article => article !== undefined);
+}

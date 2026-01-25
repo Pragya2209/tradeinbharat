@@ -6,6 +6,16 @@ import ArticleCard from '@/components/articles/ArticleCard';
 export const metadata: Metadata = {
   title: siteConfig.categoryMeta.insights.title,
   description: siteConfig.categoryMeta.insights.description,
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function InsightsPage() {

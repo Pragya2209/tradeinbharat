@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface NewsletterModalProps {
   isOpen: boolean;
@@ -11,41 +11,74 @@ export function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const modalRef = useRef<HTMLDivElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  // Focus the email input when modal opens
+  useEffect(() => {
+    if (isOpen && emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, [isOpen]);
 
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      // Focus trapping
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          // Tab
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
       }
     };
 
     if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
+      document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     }
 
     return () => {
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email) return;
 
     setStatus('loading');
-    
+
     // Simulate API call - replace with actual newsletter service integration
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
+
       // For now, just simulate success
       setStatus('success');
       setMessage('Thank you for subscribing! Check your inbox for confirmation.');
       setEmail('');
-      
+
       // Close modal after success
       setTimeout(() => {
         onClose();
@@ -61,8 +94,15 @@ export function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay animate-fade-in" onClick={onClose}>
-      <div 
+    <div
+      className="modal-overlay animate-fade-in"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="newsletter-modal-title"
+    >
+      <div
+        ref={modalRef}
         className="modal-content max-w-md animate-slide-in"
         onClick={(e) => e.stopPropagation()}
       >
@@ -70,7 +110,7 @@ export function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
         <div className="p-6 border-b border-[#e8e8e8]">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="font-serif text-[24px] font-bold text-[#1a1a1a] tracking-[-0.02em]">
+              <h2 id="newsletter-modal-title" className="font-serif text-[24px] font-bold text-[#1a1a1a] tracking-[-0.02em]">
                 Subscribe to Trade in Bharat
               </h2>
               <p className="mt-2 text-[14px] text-[#555] leading-[1.5]">
@@ -80,9 +120,9 @@ export function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
             <button
               onClick={onClose}
               className="p-1 text-[#888] hover:text-[#1a1a1a] transition-colors duration-150"
-              aria-label="Close"
+              aria-label="Close newsletter subscription modal"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -108,19 +148,21 @@ export function NewsletterModal({ isOpen, onClose }: NewsletterModalProps) {
                     Email address
                   </label>
                   <input
+                    ref={emailInputRef}
                     type="email"
                     id="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-3 border border-[#d0d0d0] text-[14px] focus:outline-none focus:border-[#0066cc] transition-colors duration-150"
+                    className="w-full px-4 py-3 border border-[#d0d0d0] text-[14px] focus:outline-none focus:border-[#0066cc] transition-colors duration-150 rounded"
                     required
                     disabled={status === 'loading'}
+                    aria-describedby={status === 'error' ? 'newsletter-error' : undefined}
                   />
                 </div>
 
                 {status === 'error' && (
-                  <p className="text-[13px] text-[#dc2626]">{message}</p>
+                  <p id="newsletter-error" className="text-[13px] text-[#dc2626]" role="alert">{message}</p>
                 )}
 
                 <button
@@ -179,11 +221,11 @@ export function NewsletterForm({ variant = 'default' }: { variant?: 'default' | 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email) return;
 
     setStatus('loading');
-    
+
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
       setStatus('success');
@@ -214,22 +256,20 @@ export function NewsletterForm({ variant = 'default' }: { variant?: 'default' | 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
-            className={`flex-1 min-w-0 px-4 py-3 text-[14px] rounded focus:outline-none transition-colors duration-150 ${
-              isDark 
-                ? 'bg-[#1a1a1a] border border-[#3a3a3a] text-white placeholder-[#888] focus:border-[#60a5fa]' 
+            className={`flex-1 min-w-0 px-4 py-3 text-[14px] rounded focus:outline-none transition-colors duration-150 ${isDark
+                ? 'bg-[#1a1a1a] border border-[#3a3a3a] text-white placeholder-[#888] focus:border-[#60a5fa]'
                 : 'border border-[#d0d0d0] text-[#1a1a1a] placeholder-[#888] focus:border-[#0066cc]'
-            }`}
+              }`}
             required
             disabled={status === 'loading'}
           />
           <button
             type="submit"
             disabled={status === 'loading'}
-            className={`px-6 py-3 text-[13px] font-bold tracking-[0.04em] uppercase transition-all duration-150 disabled:opacity-50 rounded whitespace-nowrap ${
-              isDark
+            className={`px-6 py-3 text-[13px] font-bold tracking-[0.04em] uppercase transition-all duration-150 disabled:opacity-50 rounded whitespace-nowrap ${isDark
                 ? 'bg-[#0066cc] text-white hover:bg-[#0077dd]'
                 : 'bg-[#0066cc] text-white hover:bg-[#0055aa]'
-            }`}
+              }`}
           >
             {status === 'loading' ? '...' : 'Subscribe'}
           </button>

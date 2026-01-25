@@ -379,8 +379,24 @@ readingTime: 8
 featured: false
 featuredImage: "/images/articles/[category]/[slug].jpg"
 featuredImageAlt: "Descriptive alt text for the image"
+topicId: "category-number"
+primaryKeyword: "target keyword from ARTICLE_TOPICS.md"
 ---
 ```
+
+### Required Canonical Fields (No Duplicates Allowed)
+
+Two fields are **mandatory** for preventing duplicate content:
+
+| Field | Format | Purpose |
+|-------|--------|---------|
+| `topicId` | `category-number` (e.g., `learn-12`, `policies-7`) | Unique identifier matching ARTICLE_TOPICS.md |
+| `primaryKeyword` | Exact keyword from ARTICLE_TOPICS.md | Target SEO keyword for this article |
+
+**Before creating any article:**
+1. Check `content/ALREADY_PUBLISHED.mdx` for existing articles
+2. Verify your `topicId` and `primaryKeyword` are not already used
+3. The build will **fail** if duplicates are detected
 
 ---
 

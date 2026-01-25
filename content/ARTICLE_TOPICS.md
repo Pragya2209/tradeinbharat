@@ -426,12 +426,16 @@
 
 ## Notes
 
-### Already Published (Do Not Duplicate)
-- How to File NIL GST Return (Learn) - Updated Jan 2026
-- What is Udyam Registration (Learn) - Updated Jan 2026 (New Criteria)
-- China Supply Slowdown Opportunity (Opportunities)
-- How to Find HS Code for Your Product (Learn) - Added Jan 2026
-- Green Products Export: Sustainability as Competitive Advantage (Opportunities) - Added Jan 2026
+### Already Published Content
+
+> **See `content/ALREADY_PUBLISHED.mdx`** for the complete, auto-generated list of all published articles.
+>
+> This file is automatically updated on every build and includes:
+> - All article titles, slugs, and links
+> - Topic IDs and primary keywords (for duplicate checking)
+> - Published and updated dates
+>
+> **Do NOT create articles for topics already in that list.**
 
 ### Topics to Update Quarterly
 - Policy articles (regulations change)

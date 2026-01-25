@@ -21,6 +21,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -29,20 +31,44 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [isOpen]);
 
   useEffect(() => {
-    // Handle escape key
-    const handleEscape = (e: KeyboardEvent) => {
+    // Handle escape key and focus trapping
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      // Focus trapping
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          // Tab
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
       }
     };
 
     if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
+      document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     }
 
     return () => {
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
@@ -87,19 +113,28 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay animate-fade-in" onClick={onClose}>
+    <div 
+      className="modal-overlay animate-fade-in" 
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="search-modal-title"
+    >
       <div 
+        ref={modalRef}
         className="modal-content max-w-2xl animate-slide-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Header */}
         <div className="p-5 border-b border-[#e8e8e8]">
+          <h2 id="search-modal-title" className="sr-only">Search articles</h2>
           <div className="relative">
             <svg 
               className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#888]" 
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -110,13 +145,15 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search articles..."
               className="w-full pl-11 pr-12 py-3 text-[17px] border-0 focus:outline-none focus:ring-0 text-[#1a1a1a] placeholder-[#888]"
+              aria-label="Search articles"
             />
             <button
+              ref={closeButtonRef}
               onClick={onClose}
               className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-[#888] hover:text-[#1a1a1a] transition-colors duration-150"
               aria-label="Close search"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>

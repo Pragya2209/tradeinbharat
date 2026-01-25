@@ -6,6 +6,16 @@ import ArticleCard from '@/components/articles/ArticleCard';
 export const metadata: Metadata = {
   title: siteConfig.categoryMeta.policies.title,
   description: siteConfig.categoryMeta.policies.description,
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function PoliciesPage() {

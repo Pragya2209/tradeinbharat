@@ -202,6 +202,26 @@ For stronger E-E-A-T signals, include:
 | No broken formatting or rendering issues | ☐ PASS ☐ FAIL |
 | Frontmatter complete and correctly formatted | ☐ PASS ☐ FAIL |
 | Mobile-friendly formatting (no wide tables/code blocks) | ☐ PASS ☐ FAIL |
+| **`npm run content:validate` passes** | ☐ PASS ☐ FAIL |
+
+### Duplicate Content Validation (CRITICAL)
+
+**Before publishing, run the content validator:**
+
+```bash
+npm run content:validate
+```
+
+This command checks for:
+- Duplicate slugs (filename)
+- Duplicate titles
+- Duplicate `topicId` values
+- Duplicate `primaryKeyword` values
+
+**If validation fails, the article cannot be published.** Fix the duplicates before proceeding.
+
+Also verify the article doesn't duplicate existing content by checking:
+- `content/ALREADY_PUBLISHED.mdx` (auto-generated list of all published articles)
 
 ### Frontmatter Checklist
 
@@ -219,6 +239,8 @@ readingTime: "Reasonable estimate?"
 featured: true/false
 featuredImage: "Path exists and image loads?"
 featuredImageAlt: "Descriptive alt text?"
+topicId: "Unique ID from ARTICLE_TOPICS.md (e.g., learn-12)?"
+primaryKeyword: "Exact target keyword from ARTICLE_TOPICS.md?"
 ---
 ```
 

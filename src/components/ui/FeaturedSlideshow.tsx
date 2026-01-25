@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import ArticleImage from '@/components/ui/ArticleImage';
-import { categoryDisplayNames, Category } from '@/lib/config';
+import { categoryDisplayNames, Category, categoryStyles } from '@/lib/config';
 
 // Reading time icon component
 function ClockIcon() {
@@ -37,15 +37,25 @@ interface FeaturedSlideshowProps {
 export default function FeaturedSlideshow({ articles }: FeaturedSlideshowProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // Touch/swipe state
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
   
   // Get top 3 articles for slideshow
   const slideshowArticles = articles.slice(0, 3);
   
-  // Auto-rotate every 5 seconds
+  // Navigation functions
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % slideshowArticles.length);
   }, [slideshowArticles.length]);
   
+  const prevSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + slideshowArticles.length) % slideshowArticles.length);
+  }, [slideshowArticles.length]);
+  
+  // Auto-rotate every 5 seconds
   useEffect(() => {
     if (isPaused || slideshowArticles.length <= 1) return;
     
@@ -53,13 +63,63 @@ export default function FeaturedSlideshow({ articles }: FeaturedSlideshowProps) 
     return () => clearInterval(interval);
   }, [isPaused, nextSlide, slideshowArticles.length]);
   
+  // Keyboard navigation
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextSlide();
+    }
+  }, [nextSlide, prevSlide]);
+  
+  // Touch handlers for swipe gestures
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+  
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null || touchEndX.current === null) return;
+    
+    const diff = touchStartX.current - touchEndX.current;
+    const threshold = 50; // Minimum swipe distance
+    
+    if (Math.abs(diff) > threshold) {
+      if (diff > 0) {
+        // Swiped left -> next slide
+        nextSlide();
+      } else {
+        // Swiped right -> previous slide
+        prevSlide();
+      }
+    }
+    
+    // Reset
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+  
   if (slideshowArticles.length === 0) return null;
   
   return (
     <div 
+      ref={containerRef}
       className="featured-slideshow relative"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onKeyDown={handleKeyDown}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      tabIndex={0}
+      role="region"
+      aria-label="Featured articles slideshow"
+      aria-roledescription="carousel"
     >
       {/* Slideshow Container */}
       <div className="relative overflow-hidden">
@@ -73,6 +133,10 @@ export default function FeaturedSlideshow({ articles }: FeaturedSlideshowProps) 
               <div
                 key={article.slug}
                 className={`slideshow-slide ${isActive ? 'slideshow-slide-active' : 'slideshow-slide-inactive'}`}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Slide ${index + 1} of ${slideshowArticles.length}: ${article.title}`}
+                aria-hidden={!isActive}
               >
                 <Link href={`/${article.category}/${article.slug}`} className="block group">
                   {/* Image */}
@@ -89,17 +153,18 @@ export default function FeaturedSlideshow({ articles }: FeaturedSlideshowProps) 
                   </div>
                   
                   {/* Content */}
-                  <div className="mt-3">
-                    <span className={`category-label category-label-${article.category} text-[10px]`}>
+                  <div className="mt-4">
+                    {/* Category Pill */}
+                    <span className={`pill ${categoryStyles[article.category]?.pillClass || 'pill-learn'}`}>
                       {articleCategoryName}
                     </span>
-                    <h3 className="text-[20px] md:text-[24px] font-serif font-bold leading-[1.1] mt-1.5 text-[#111] group-hover:text-[#0066cc] transition-colors duration-150 tracking-[-0.025em]">
+                    <h3 className="text-[20px] md:text-[24px] font-serif font-bold leading-[1.1] mt-2.5 text-[#111] group-hover:text-[#0066cc] transition-colors duration-150 tracking-[-0.025em]">
                       {article.title}
                     </h3>
-                    <p className="mt-2 text-[13px] text-[#555] leading-[1.5] line-clamp-2">
+                    <p className="mt-2.5 text-[13px] text-[#555] leading-[1.5] line-clamp-2">
                       {article.description}
                     </p>
-                    <div className="mt-2 flex items-center gap-1.5 meta-text text-[11px]">
+                    <div className="mt-2.5 flex items-center gap-1.5 meta-text text-[11px]">
                       <ClockIcon />
                       <span>{article.readingTime}</span>
                     </div>
@@ -113,13 +178,20 @@ export default function FeaturedSlideshow({ articles }: FeaturedSlideshowProps) 
       
       {/* Dot Indicators */}
       {slideshowArticles.length > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-4">
-          {slideshowArticles.map((_, index) => (
+        <div 
+          className="flex items-center justify-center gap-2 mt-4"
+          role="tablist"
+          aria-label="Slideshow navigation"
+        >
+          {slideshowArticles.map((article, index) => (
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={`slideshow-dot ${index === currentIndex ? 'slideshow-dot-active' : ''}`}
-              aria-label={`Go to slide ${index + 1}`}
+              role="tab"
+              aria-selected={index === currentIndex}
+              aria-label={`Go to slide ${index + 1}: ${article.title}`}
+              aria-controls={`slide-${index}`}
             />
           ))}
         </div>

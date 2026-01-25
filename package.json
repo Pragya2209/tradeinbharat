@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "content:index": "node scripts/generate-published-index.mjs",
+    "content:validate": "node scripts/validate-content.mjs",
+    "predev": "npm run content:validate && npm run content:index",
+    "prebuild": "npm run content:validate && npm run content:index"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
